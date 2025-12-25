@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكييف أكسبرت | AC Expert</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== متغيرات التصميم ========== */
+        :root {
+            --primary: #1a73e8;          /* أزرق جوجل حديث */
+            --primary-dark: #0d62d9;
+            --secondary: #00c853;        /* أخضر نيون */
+            --accent: #ff4081;           /* وردي */
+            --dark: #2d3748;             /* رمادي داكن */
+            --light: #f8fafc;            /* رمادي فاتح */
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #1a73e8 0%, #00c853 100%);
+            --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== إعادة تعيين الأنماط ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.rtl {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body.ltr {
+            font-family: 'Montserrat', sans-serif;
+            direction: ltr;
+        }
+
+        /* ========== أنماط النصوص ========== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* ========== شريط التنقل ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 1rem;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: calc(100% - 2rem);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ========== أزرار الترجمة ========== */
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(26, 115, 232, 0.1);
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+
+        .lang-btn:hover {
+            background: rgba(26, 115, 232, 0.2);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ========== زر الهاتف ========== */
+        .phone-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .phone-btn:hover {
+            background: #00b347;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== قسم الفيديو الخلفية ========== */
+        .video-hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            filter: brightness(0.7);
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(26, 115, 232, 0.8) 0%, rgba(0, 200, 83, 0.6) 100%);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 3;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            -webkit-text-fill-color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* ========== أزرار عامة ========== */
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #e91e63;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ========== الأقسام العامة ========== */
+        .section {
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== قسم المميزات ========== */
+        .features {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(26, 115, 232, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* ========== قسم المنتجات ========== */
+        .products {
+            background: var(--light);
+        }
+
+        .products-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .old-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .product-rating {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        /* ========== قسم الصيانة ========== */
+        .maintenance {
+            background: var(--white);
+        }
+
+        .maintenance-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .maintenance-form {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ========== لوحة التحكم ========== */
+        .admin-panel {
+            background: var(--light);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .admin-sidebar {
+            position: fixed;
+            right: 0;
+            top: 80px;
+            width: 280px;
+            height: calc(100vh - 80px);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .admin-content {
+            margin-right: 280px;
+            padding: 2rem;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+
+        /* ========== تطبيق الجوال ========== */
+        .mobile-app {
+            background: var(--gradient-2);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .mobile-preview {
+            max-width: 300px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .mobile-screen {
+            width: 100%;
+            height: 600px;
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        /* ========== الفوتر ========== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-right: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* ========== الصفحات المخفية ========== */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== تصميم متجاوب ========== */
+        @media (max-width: 1024px) {
+            .maintenance-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-sidebar {
+                width: 240px;
+            }
+            
+            .admin-content {
+                margin-right: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-sidebar {
+                display: none;
+            }
+            
+            .admin-content {
+                margin-right: 0;
+            }
+        }
+
+        /* ========== خريطة ========== */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+        }
+
+        /* ========== تحميل ========== */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========== تأثيرات خاصة ========== */
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========== سلة التسوق ========== */
+        .cart-btn {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--accent);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="rtl" data-lang="ar">
+    <!-- تحميل -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">
+                    <i class="fas fa-snowflake"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="ar">تكييف أكسبرت</span>
+                    <span class="en" style="display: none;">AC Expert</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active" data-i18n="nav.home">الرئيسية</a></li>
+                <li><a href="#" onclick="showPage('products')" class="nav-link" data-i18n="nav.products">المنتجات</a></li>
+                <li><a href="#" onclick="showPage('maintenance')" class="nav-link" data-i18n="nav.maintenance">الصيانة</a></li>
+                <li><a href="#" onclick="showPage('about')" class="nav-link" data-i18n="nav.about">من نحن</a></li>
+                <li><a href="#" onclick="showPage('contact')" class="nav-link" data-i18n="nav.contact">اتصل بنا</a></li>
+                <li><a href="#" onclick="showPage('admin')" class="nav-link" data-i18n="nav.admin">لوحة التحكم</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="changeLanguage('ar')">العربية</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')">English</button>
+                </div>
+                <a href="tel:+966501234567" class="phone-btn">
+                    <i class="fas fa-phone"></i>
+                    <span>+966 50 123 4567</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- زر السلة -->
+    <div class="cart-btn" onclick="showPage('cart')">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- ========== الصفحة الرئيسية ========== -->
+    <section class="page active" id="home-page">
+        <!-- قسم الفيديو -->
+        <div class="video-hero">
+            <video autoplay muted loop playsinline id="hero-video">
+                <source src="./59f1ebc0cd223ec33c75f83b64cf556d.mp4" type="video/mp4">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-air-conditioning-installation-in-a-modern-house-42177-large.webm" type="video/webm">
+            </video>
+            <div class="video-overlay">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="ar">البرودة المثالية تبدأ هنا</span>
+                        <span class="en" style="display: none;">Perfect Coolness Starts Here</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        <span class="ar">أفضل حلول التكييف والتبريد مع خدمات الصيانة الاحترافية</span>
+                        <span class="en" style="display: none;">Best AC solutions with professional maintenance services</span>
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary pulse" onclick="showPage('products')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span data-i18n="hero.shop_now">تسوق الآن</span>
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('maintenance')">
+                            <i class="fas fa-tools"></i>
+                            <span data-i18n="hero.book_maintenance">احجز صيانة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم المميزات -->
+        <section class="section features">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-subtitle" data-i18n="features.subtitle">لماذا تختارنا؟</h3>
+                    <h2 data-i18n="features.title">مميزاتنا الاستثنائية</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card floating">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 data-i18n="features.warranty">ضمان 5 سنوات</h3>
+                        <p data-i18n="features.warranty_desc">ضمان شامل على جميع المنتجات وخدمات الصيانة</p>
+                    </div>
+                    <div class="feature-card floating" style="animation-delay: 0.2s;">
+                        <div class="feature-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 data-i18n="features.technicians">فنيون معتمدون</h3>
+                        <p data-i18n="features.technicians_desc">فريق فني متخصص بشهادات عالمية</p>
+                    </div>
+                    <div class="feature-card floating" style="animation-delay: 0.4s;">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 data-i18n="features.support">دعم 24/7</h3>
+                        <p data-i18n="features.support_desc">خدمة عملاء على مدار الساعة طوال أيام الأسبوع</p>
+                    </div>
+                    <div class="feature-card floating" style="animation-delay: 0.6s;">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3 data-i18n="features.delivery">توصيل سريع</h3>
+                        <p data-i18n="features.delivery_desc">توصيل وتركيب خلال 24 ساعة في نفس المدينة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الإحصائيات -->
+        <section class="section" style="background: var(--gradient-1); color: white;">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                        <h2 style="color: white;">+5000</h2>
+                        <h3 data-i18n="stats.customers">عميل راضي</h3>
+                    </div>
+                    <div class="feature-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                        <h2 style="color: white;">+10000</h2>
+                        <h3 data-i18n="stats.installations">تركيبة ناجحة</h3>
+                    </div>
+                    <div class="feature-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                        <h2 style="color: white;">15</h2>
+                        <h3 data-i18n="stats.years">سنة خبرة</h3>
+                    </div>
+                    <div class="feature-card" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                        <h2 style="color: white;">98%</h2>
+                        <h3 data-i18n="stats.satisfaction">رضا العملاء</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ========== صفحة المنتجات ========== -->
+    <section class="page" id="products-page">
+        <div class="section products">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-subtitle" data-i18n="products.subtitle">أفضل العروض</h3>
+                    <h2 data-i18n="products.title">تشكيلتنا من التكييفات</h2>
+                </div>
+
+                <div class="products-filter">
+                    <button class="filter-btn active" onclick="filterProducts('all')" data-i18n="products.all">الكل</button>
+                    <button class="filter-btn" onclick="filterProducts('split')" data-i18n="products.split">سبليت</button>
+                    <button class="filter-btn" onclick="filterProducts('window')" data-i18n="products.window">نافذة</button>
+                    <button class="filter-btn" onclick="filterProducts('central')" data-i18n="products.central">مركزي</button>
+                    <button class="filter-btn" onclick="filterProducts('portable')" data-i18n="products.portable">محمول</button>
+                </div>
+
+                <div class="products-grid" id="productsContainer">
+                    <!-- المنتجات تُحمّل بالجافاسكريبت -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== صفحة الصيانة ========== -->
+    <section class="page" id="maintenance-page">
+        <div class="section maintenance">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-subtitle" data-i18n="maintenance.subtitle">خدماتنا الاحترافية</h3>
+                    <h2 data-i18n="maintenance.title">حجز خدمة الصيانة</h2>
+                </div>
+
+                <div class="maintenance-container">
+                    <div>
+                        <h3 data-i18n="maintenance.form_title">اطلب خدمة الصيانة الآن</h3>
+                        <p data-i18n="maintenance.form_desc" style="margin-bottom: 2rem;">
+                            املأ النموذج وسنتصل بك خلال 30 دقيقة لتحديد الموعد
+                        </p>
+                        
+                        <form class="maintenance-form" id="maintenanceForm">
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.name">الاسم الكامل *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.phone">رقم الهاتف *</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.email">البريد الإلكتروني</label>
+                                <input type="email" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.ac_type">نوع التكييف *</label>
+                                <select class="form-control" required>
+                                    <option value="" data-i18n="form.select_type">اختر النوع</option>
+                                    <option value="split" data-i18n="form.split">تكييف سبليت</option>
+                                    <option value="window" data-i18n="form.window">تكييف نافذة</option>
+                                    <option value="central" data-i18n="form.central">تكييف مركزي</option>
+                                    <option value="portable" data-i18n="form.portable">تكييف محمول</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.problem">وصف المشكلة *</label>
+                                <textarea class="form-control" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.date">التاريخ المفضل *</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.time">الوقت المفضل *</label>
+                                <select class="form-control" required>
+                                    <option value="" data-i18n="form.select_time">اختر الوقت</option>
+                                    <option value="9-12">9 صباحاً - 12 ظهراً</option>
+                                    <option value="12-3">12 ظهراً - 3 عصراً</option>
+                                    <option value="3-6">3 عصراً - 6 مساءً</option>
+                                    <option value="6-9">6 مساءً - 9 مساءً</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-paper-plane"></i>
+                                <span data-i18n="form.submit">إرسال الطلب</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <h3 data-i18n="maintenance.services_title">خدماتنا المتكاملة</h3>
+                        <div class="features-grid" style="margin-top: 2rem;">
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-wrench"></i>
+                                </div>
+                                <h3 data-i18n="services.emergency">صيانة طارئة</h3>
+                                <p data-i18n="services.emergency_desc">وصول فني خلال 90 دقيقة</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-filter"></i>
+                                </div>
+                                <h3 data-i18n="services.cleaning">تنظيف دوري</h3>
+                                <p data-i18n="services.cleaning_desc">تنظيف وتعقيم شامل</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <h3 data-i18n="services.installation">تركيب احترافي</h3>
+                                <p data-i18n="services.installation_desc">تركيب بأنظمة حديثة</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-2);">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h3 data-i18n="services.consultation">استشارات فنية</h3>
+                                <p data-i18n="services.consultation_desc">نصائح مجانية من خبراء</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== صفحة من نحن ========== -->
+    <section class="page" id="about-page">
+        <div class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-subtitle" data-i18n="about.subtitle">قصتنا</h3>
+                    <h2 data-i18n="about.title">من نحن</h2>
+                </div>
+
+                <div class="maintenance-container">
+                    <div>
+                        <h3 data-i18n="about.mission_title">مهمتنا</h3>
+                        <p data-i18n="about.mission" style="margin-bottom: 2rem;">
+                            نسعى لتقديم أفضل حلول التكييف والتبريد مع التركيز على الجودة والكفاءة والابتكار. نؤمن بأن الراحة الحرارية حق للجميع، ونسخر خبرتنا لتحقيق ذلك بأعلى معايير الجودة.
+                        </p>
+                        
+                        <h3 data-i18n="about.values_title">قيمنا</h3>
+                        <div class="features-grid" style="margin-top: 1rem;">
+                            <div class="feature-card">
+                                <h4 data-i18n="values.quality">الجودة</h4>
+                                <p data-i18n="values.quality_desc">نستخدم أفضل المواد وأحدث التقنيات</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4 data-i18n="values.trust">الثقة</h4>
+                                <p data-i18n="values.trust_desc">علاقة مبنية على الصدق والشفافية</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4 data-i18n="values.innovation">الابتكار</h4>
+                                <p data-i18n="values.innovation_desc">نواكب أحدث تطورات التكنولوجيا</p>
+                            </div>
+                            <div class="feature-card">
+                                <h4 data-i18n="values.service">خدمة العملاء</h4>
+                                <p data-i18n="values.service_desc">راحة العميل هي أولويتنا القصوى</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="feature-card" style="text-align: center;">
+                            <div class="feature-icon" style="width: 120px; height: 120px; font-size: 3rem;">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3 data-i18n="about.story_title">قصتنا</h3>
+                            <p data-i18n="about.story">
+                                بدأنا رحلتنا في عام 2009 بمجموعة صغيرة من الفنيين المتحمسين. اليوم، نحن فريق من 50+ فني معتمد، قمنا بتركيب وصيانة أكثر من 10,000 جهاز تكييف. نحن فخورون بكوننا الشريك الموثوق للعائلات والشركات في المنطقة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== صفحة اتصل بنا ========== -->
+    <section class="page" id="contact-page">
+        <div class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-subtitle" data-i18n="contact.subtitle">كن على تواصل</h3>
+                    <h2 data-i18n="contact.title">اتصل بنا</h2>
+                </div>
+
+                <div class="maintenance-container">
+                    <div>
+                        <h3 data-i18n="contact.info_title">معلومات التواصل</h3>
+                        
+                        <div class="features-grid" style="margin-top: 2rem;">
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-1);">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <h4 data-i18n="contact.address_title">العنوان</h4>
+                                <p data-i18n="contact.address">الرياض، المملكة العربية السعودية</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-1);">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <h4 data-i18n="contact.phone_title">الهاتف</h4>
+                                <p>+966 50 123 4567</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-1);">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h4 data-i18n="contact.email_title">البريد الإلكتروني</h4>
+                                <p>info@acexpert.com</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon" style="background: var(--gradient-1);">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h4 data-i18n="contact.hours_title">ساعات العمل</h4>
+                                <p data-i18n="contact.hours">24/7 خدمة الطوارئ</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 3rem;">
+                            <h3 data-i18n="contact.social_title">تابعنا على</h3>
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <form class="maintenance-form">
+                            <h3 data-i18n="contact.form_title">أرسل رسالة</h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.name">الاسم *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form.email">البريد الإلكتروني *</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="contact.subject">الموضوع</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="contact.message">الرسالة *</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-paper-plane"></i>
+                                <span data-i18n="contact.send">إرسال الرسالة</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- خريطة -->
+                <div style="margin-top: 4rem;">
+                    <h3 data-i18n="contact.location_title">موقعنا</h3>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.684776645764!2d46.67568231500068!3d24.810830584087874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2ee45f2a7c5d3b%3A0x2b7c1d7b1c5b0e8e!2sRiyadh%2C%20Saudi%20Arabia!5e0!3m2!1sen!2s!4v1617200346176!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== صفحة سلة التسوق ========== -->
+    <section class="page" id="cart-page">
+        <div class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-subtitle" data-i18n="cart.subtitle">مشترياتك</h3>
+                    <h2 data-i18n="cart.title">سلة التسوق</h2>
+                </div>
+
+                <div id="cartContainer" style="min-height: 400px;">
+                    <!-- محتوى السلة يُحمّل ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== صفحة لوحة التحكم ========== -->
+    <section class="page" id="admin-page">
+        <div class="admin-panel">
+            <div class="admin-sidebar">
+                <h3 style="margin-bottom: 2rem; color: var(--primary);">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span data-i18n="admin.dashboard">لوحة التحكم</span>
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <button class="btn" onclick="showAdminSection('overview')" style="justify-content: flex-start;">
+                        <i class="fas fa-chart-line"></i>
+                        <span data-i18n="admin.overview">نظرة عامة</span>
+                    </button>
+                    <button class="btn" onclick="showAdminSection('products')" style="justify-content: flex-start;">
+                        <i class="fas fa-box"></i>
+                        <span data-i18n="admin.products">المنتجات</span>
+                    </button>
+                    <button class="btn" onclick="showAdminSection('orders')" style="justify-content: flex-start;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span data-i18n="admin.orders">الطلبات</span>
+                    </button>
+                    <button class="btn" onclick="showAdminSection('maintenance')" style="justify-content: flex-start;">
+                        <i class="fas fa-tools"></i>
+                        <span data-i18n="admin.maintenance">الصيانة</span>
+                    </button>
+                    <button class="btn" onclick="showAdminSection('customers')" style="justify-content: flex-start;">
+                        <i class="fas fa-users"></i>
+                        <span data-i18n="admin.customers">العملاء</span>
+                    </button>
+                    <button class="btn" onclick="showPage('home')" style="justify-content: flex-start; margin-top: 2rem;">
+                        <i class="fas fa-arrow-left"></i>
+                        <span data-i18n="admin.back_home">العودة للرئيسية</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <div id="adminOverview" class="admin-section active">
+                    <h2 data-i18n="admin.welcome">مرحباً بك في لوحة التحكم</h2>
+                    
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <h4 data-i18n="admin.total_sales">إجمالي المبيعات</h4>
+                            <div class="stat-value">245,320 ر.س</div>
+                            <p data-i18n="admin.this_month">هذا الشهر</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 data-i18n="admin.total_orders">إجمالي الطلبات</h4>
+                            <div class="stat-value">1,248</div>
+                            <p data-i18n="admin.this_month">هذا الشهر</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 data-i18n="admin.maintenance_requests">طلبات الصيانة</h4>
+                            <div class="stat-value">342</div>
+                            <p data-i18n="admin.pending">قيد المعالجة</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4 data-i18n="admin.customers">العملاء</h4>
+                            <div class="stat-value">5,893</div>
+                            <p data-i18n="admin.active">نشطون</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- باقي أقسام لوحة التحكم -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== الفوتر ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <span class="ar">تكييف أكسبرت</span>
+                        <span class="en" style="display: none;">AC Expert</span>
+                    </div>
+                    <p data-i18n="footer.desc">
+                        الشركة الرائدة في حلول التكييف والتبريد. نقدم أفضل المنتجات وأجود خدمات الصيانة.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.links_title">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')" data-i18n="nav.home">الرئيسية</a></li>
+                        <li><a href="#" onclick="showPage('products')" data-i18n="nav.products">المنتجات</a></li>
+                        <li><a href="#" onclick="showPage('maintenance')" data-i18n="nav.maintenance">الصيانة</a></li>
+                        <li><a href="#" onclick="showPage('about')" data-i18n="nav.about">من نحن</a></li>
+                        <li><a href="#" onclick="showPage('contact')" data-i18n="nav.contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.services_title">خدماتنا</h4>
+                    <ul>
+                        <li><a href="#" data-i18n="services.sales">بيع التكييفات</a></li>
+                        <li><a href="#" data-i18n="services.installation">التركيب</a></li>
+                        <li><a href="#" data-i18n="services.maintenance">الصيانة</a></li>
+                        <li><a href="#" data-i18n="services.cleaning">التنظيف</a></li>
+                        <li><a href="#" data-i18n="services.spare_parts">قطع الغيار</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer.contact_title">اتصل بنا</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 
+                            <span data-i18n="contact.address">الرياض، السعودية</span>
+                        </li>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@acexpert.com</li>
+                        <li><i class="fas fa-clock"></i> 
+                            <span data-i18n="contact.hours">24/7 خدمة الطوارئ</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p data-i18n="footer.copyright">
+                    © 2024 تكييف أكسبرت. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== جافاسكريبت ========== -->
+    <script>
+        // ========== البيانات ==========
+        const appData = {
+            currentLang: 'ar',
+            cart: JSON.parse(localStorage.getItem('cart')) || [],
+            products: [
+                {
+                    id: 1,
+                    name_ar: 'تكييف سبليت إل جي 2 طن',
+                    name_en: 'LG Split AC 2 Ton',
+                    description_ar: 'تكييف سبليت عالي الكفاءة مع خاصية التبريد السريع وتوفير الطاقة',
+                    description_en: 'High efficiency split AC with quick cooling and energy saving',
+                    price: 3099,
+                    discount: 20,
+                    category: 'split',
+                    brand: 'LG',
+                    rating: 4.8,
+                    image: 'https://images.unsplash.com/photo-1564500603443-fd9d569447e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                    features_ar: ['توفير الطاقة', 'التبريد السريع', 'فلتر الهواء', 'التحكم الذكي'],
+                    features_en: ['Energy Saving', 'Quick Cooling', 'Air Filter', 'Smart Control']
+                },
+                {
+                    id: 2,
+                    name_ar: 'تكييف نافذة سامسونج 1.5 طن',
+                    name_en: 'Samsung Window AC 1.5 Ton',
+                    description_ar: 'تكييف نافذة موفر للطاقة مع فلتر هواء متطور وتشغيل صامت',
+                    description_en: 'Energy saving window AC with advanced air filter and silent operation',
+                    price: 1799,
+                    discount: 0,
+                    category: 'window',
+                    brand: 'Samsung',
+                    rating: 4.5,
+                    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                    features_ar: ['تشغيل صامت', 'فلتر هواء', 'توفير الطاقة', 'سهل التركيب'],
+                    features_en: ['Silent Operation', 'Air Filter', 'Energy Saving', 'Easy Installation']
+                },
+                {
+                    id: 3,
+                    name_ar: 'تكييف مركزي كاريير 3 طن',
+                    name_en: 'Carrier Central AC 3 Ton',
+                    description_ar: 'نظام تكييف مركزي للمنازل والمكاتب الكبيرة مع كفاءة عالية',
+                    description_en: 'Central AC system for large homes and offices with high efficiency',
+                    price: 4999,
+                    discount: 10,
+                    category: 'central',
+                    brand: 'Carrier',
+                    rating: 4.9,
+                    image: 'https://images.unsplash.com/photo-1564500603443-fd9d569447e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                    features_ar: ['للمساحات الكبيرة', 'كفاءة عالية', 'التحكم المركزي', 'صديق للبيئة'],
+                    features_en: ['For Large Spaces', 'High Efficiency', 'Central Control', 'Eco Friendly']
+                },
+                {
+                    id: 4,
+                    name_ar: 'تكييف محمول هاير 1 طن',
+                    name_en: 'Haier Portable AC 1 Ton',
+                    description_ar: 'تكييف محمول سهل التنقل والتركيب في أي مكان بدون حاجة لتركيب',
+                    description_en: 'Portable AC easy to move and install anywhere without installation',
+                    price: 1299,
+                    discount: 5,
+                    category: 'portable',
+                    brand: 'Haier',
+                    rating: 4.3,
+                    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                    features_ar: ['محمول', 'سهل الاستخدام', 'لا يحتاج تركيب', 'اقتصادي'],
+                    features_en: ['Portable', 'Easy to Use', 'No Installation Needed', 'Economical']
+                }
+            ],
+            translations: {
+                ar: {
+                    // التنقل
+                    'nav.home': 'الرئيسية',
+                    'nav.products': 'المنتجات',
+                    'nav.maintenance': 'الصيانة',
+                    'nav.about': 'من نحن',
+                    'nav.contact': 'اتصل بنا',
+                    'nav.admin': 'لوحة التحكم',
+                    
+                    // الهيرو
+                    'hero.shop_now': 'تسوق الآن',
+                    'hero.book_maintenance': 'احجز صيانة',
+                    
+                    // المميزات
+                    'features.subtitle': 'لماذا تختارنا؟',
+                    'features.title': 'مميزاتنا الاستثنائية',
+                    'features.warranty': 'ضمان 5 سنوات',
+                    'features.warranty_desc': 'ضمان شامل على جميع المنتجات وخدمات الصيانة',
+                    'features.technicians': 'فنيون معتمدون',
+                    'features.technicians_desc': 'فريق فني متخصص بشهادات عالمية',
+                    'features.support': 'دعم 24/7',
+                    'features.support_desc': 'خدمة عملاء على مدار الساعة طوال أيام الأسبوع',
+                    'features.delivery': 'توصيل سريع',
+                    'features.delivery_desc': 'توصيل وتركيب خلال 24 ساعة في نفس المدينة',
+                    
+                    // الإحصائيات
+                    'stats.customers': 'عميل راضي',
+                    'stats.installations': 'تركيبة ناجحة',
+                    'stats.years': 'سنة خبرة',
+                    'stats.satisfaction': 'رضا العملاء',
+                    
+                    // المنتجات
+                    'products.subtitle': 'أفضل العروض',
+                    'products.title': 'تشكيلتنا من التكييفات',
+                    'products.all': 'الكل',
+                    'products.split': 'سبليت',
+                    'products.window': 'نافذة',
+                    'products.central': 'مركزي',
+                    'products.portable': 'محمول',
+                    'product.add_to_cart': 'أضف إلى السلة',
+                    'product.details': 'تفاصيل',
+                    'product.price': 'السعر',
+                    'product.discount': 'خصم',
+                    'product.rating': 'التقييم',
+                    
+                    // الصيانة
+                    'maintenance.subtitle': 'خدماتنا الاحترافية',
+                    'maintenance.title': 'حجز خدمة الصيانة',
+                    'maintenance.form_title': 'اطلب خدمة الصيانة الآن',
+                    'maintenance.form_desc': 'املأ النموذج وسنتصل بك خلال 30 دقيقة لتحديد الموعد',
+                    'maintenance.services_title': 'خدماتنا المتكاملة',
+                    
+                    // الخدمات
+                    'services.emergency': 'صيانة طارئة',
+                    'services.emergency_desc': 'وصول فني خلال 90 دقيقة',
+                    'services.cleaning': 'تنظيف دوري',
+                    'services.cleaning_desc': 'تنظيف وتعقيم شامل',
+                    'services.installation': 'تركيب احترافي',
+                    'services.installation_desc': 'تركيب بأنظمة حديثة',
+                    'services.consultation': 'استشارات فنية',
+                    'services.consultation_desc': 'نصائح مجانية من خبراء',
+                    'services.sales': 'بيع التكييفات',
+                    'services.installation': 'التركيب',
+                    'services.maintenance': 'الصيانة',
+                    'services.cleaning': 'التنظيف',
+                    'services.spare_parts': 'قطع الغيار',
+                    
+                    // النموذج
+                    'form.name': 'الاسم الكامل *',
+                    'form.phone': 'رقم الهاتف *',
+                    'form.email': 'البريد الإلكتروني',
+                    'form.ac_type': 'نوع التكييف *',
+                    'form.select_type': 'اختر النوع',
+                    'form.split': 'تكييف سبليت',
+                    'form.window': 'تكييف نافذة',
+                    'form.central': 'تكييف مركزي',
+                    'form.portable': 'تكييف محمول',
+                    'form.problem': 'وصف المشكلة *',
+                    'form.date': 'التاريخ المفضل *',
+                    'form.time': 'الوقت المفضل *',
+                    'form.select_time': 'اختر الوقت',
+                    'form.submit': 'إرسال الطلب',
+                    
+                    // من نحن
+                    'about.subtitle': 'قصتنا',
+                    'about.title': 'من نحن',
+                    'about.mission_title': 'مهمتنا',
+                    'about.mission': 'نسعى لتقديم أفضل حلول التكييف والتبريد مع التركيز على الجودة والكفاءة والابتكار.',
+                    'about.values_title': 'قيمنا',
+                    'about.story_title': 'قصتنا',
+                    'about.story': 'بدأنا رحلتنا في عام 2009 بمجموعة صغيرة من الفنيين المتحمسين.',
+                    
+                    // القيم
+                    'values.quality': 'الجودة',
+                    'values.quality_desc': 'نستخدم أفضل المواد وأحدث التقنيات',
+                    'values.trust': 'الثقة',
+                    'values.trust_desc': 'علاقة مبنية على الصدق والشفافية',
+                    'values.innovation': 'الابتكار',
+                    'values.innovation_desc': 'نواكب أحدث تطورات التكنولوجيا',
+                    'values.service': 'خدمة العملاء',
+                    'values.service_desc': 'راحة العميل هي أولويتنا القصوى',
+                    
+                    // اتصل بنا
+                    'contact.subtitle': 'كن على تواصل',
+                    'contact.title': 'اتصل بنا',
+                    'contact.info_title': 'معلومات التواصل',
+                    'contact.address_title': 'العنوان',
+                    'contact.address': 'الرياض، المملكة العربية السعودية',
+                    'contact.phone_title': 'الهاتف',
+                    'contact.email_title': 'البريد الإلكتروني',
+                    'contact.hours_title': 'ساعات العمل',
+                    'contact.hours': '24/7 خدمة الطوارئ',
+                    'contact.social_title': 'تابعنا على',
+                    'contact.form_title': 'أرسل رسالة',
+                    'contact.subject': 'الموضوع',
+                    'contact.message': 'الرسالة *',
+                    'contact.send': 'إرسال الرسالة',
+                    'contact.location_title': 'موقعنا',
+                    
+                    // السلة
+                    'cart.subtitle': 'مشترياتك',
+                    'cart.title': 'سلة التسوق',
+                    'cart.empty': 'سلة التسوق فارغة',
+                    'cart.total': 'الإجمالي',
+                    'cart.checkout': 'إتمام الشراء',
+                    'cart.remove': 'حذف',
+                    
+                    // لوحة التحكم
+                    'admin.dashboard': 'لوحة التحكم',
+                    'admin.overview': 'نظرة عامة',
+                    'admin.products': 'المنتجات',
+                    'admin.orders': 'الطلبات',
+                    'admin.maintenance': 'الصيانة',
+                    'admin.customers': 'العملاء',
+                    'admin.back_home': 'العودة للرئيسية',
+                    'admin.welcome': 'مرحباً بك في لوحة التحكم',
+                    'admin.total_sales': 'إجمالي المبيعات',
+                    'admin.total_orders': 'إجمالي الطلبات',
+                    'admin.maintenance_requests': 'طلبات الصيانة',
+                    'admin.customers': 'العملاء',
+                    'admin.this_month': 'هذا الشهر',
+                    'admin.pending': 'قيد المعالجة',
+                    'admin.active': 'نشطون',
+                    
+                    // الفوتر
+                    'footer.desc': 'الشركة الرائدة في حلول التكييف والتبريد',
+                    'footer.links_title': 'روابط سريعة',
+                    'footer.services_title': 'خدماتنا',
+                    'footer.contact_title': 'اتصل بنا',
+                    'footer.copyright': '© 2024 تكييف أكسبرت. جميع الحقوق محفوظة.'
+                },
+                en: {
+                    // Navigation
+                    'nav.home': 'Home',
+                    'nav.products': 'Products',
+                    'nav.maintenance': 'Maintenance',
+                    'nav.about': 'About Us',
+                    'nav.contact': 'Contact',
+                    'nav.admin': 'Dashboard',
+                    
+                    // Hero
+                    'hero.shop_now': 'Shop Now',
+                    'hero.book_maintenance': 'Book Maintenance',
+                    
+                    // Features
+                    'features.subtitle': 'Why Choose Us?',
+                    'features.title': 'Our Exceptional Features',
+                    'features.warranty': '5 Years Warranty',
+                    'features.warranty_desc': 'Comprehensive warranty on all products and services',
+                    'features.technicians': 'Certified Technicians',
+                    'features.technicians_desc': 'Specialized team with international certifications',
+                    'features.support': '24/7 Support',
+                    'features.support_desc': 'Customer service around the clock',
+                    'features.delivery': 'Fast Delivery',
+                    'features.delivery_desc': 'Delivery and installation within 24 hours in the same city',
+                    
+                    // Statistics
+                    'stats.customers': 'Satisfied Customers',
+                    'stats.installations': 'Successful Installations',
+                    'stats.years': 'Years Experience',
+                    'stats.satisfaction': 'Customer Satisfaction',
+                    
+                    // Products
+                    'products.subtitle': 'Best Offers',
+                    'products.title': 'Our AC Collection',
+                    'products.all': 'All',
+                    'products.split': 'Split',
+                    'products.window': 'Window',
+                    'products.central': 'Central',
+                    'products.portable': 'Portable',
+                    'product.add_to_cart': 'Add to Cart',
+                    'product.details': 'Details',
+                    'product.price': 'Price',
+                    'product.discount': 'Discount',
+                    'product.rating': 'Rating',
+                    
+                    // Maintenance
+                    'maintenance.subtitle': 'Our Professional Services',
+                    'maintenance.title': 'Book Maintenance Service',
+                    'maintenance.form_title': 'Request Maintenance Now',
+                    'maintenance.form_desc': 'Fill the form and we will call you within 30 minutes to schedule',
+                    'maintenance.services_title': 'Our Integrated Services',
+                    
+                    // Services
+                    'services.emergency': 'Emergency Maintenance',
+                    'services.emergency_desc': 'Technician arrival within 90 minutes',
+                    'services.cleaning': 'Regular Cleaning',
+                    'services.cleaning_desc': 'Comprehensive cleaning and sterilization',
+                    'services.installation': 'Professional Installation',
+                    'services.installation_desc': 'Installation with modern systems',
+                    'services.consultation': 'Technical Consultation',
+                    'services.consultation_desc': 'Free advice from experts',
+                    'services.sales': 'AC Sales',
+                    'services.installation': 'Installation',
+                    'services.maintenance': 'Maintenance',
+                    'services.cleaning': 'Cleaning',
+                    'services.spare_parts': 'Spare Parts',
+                    
+                    // Form
+                    'form.name': 'Full Name *',
+                    'form.phone': 'Phone Number *',
+                    'form.email': 'Email',
+                    'form.ac_type': 'AC Type *',
+                    'form.select_type': 'Select Type',
+                    'form.split': 'Split AC',
+                    'form.window': 'Window AC',
+                    'form.central': 'Central AC',
+                    'form.portable': 'Portable AC',
+                    'form.problem': 'Problem Description *',
+                    'form.date': 'Preferred Date *',
+                    'form.time': 'Preferred Time *',
+                    'form.select_time': 'Select Time',
+                    'form.submit': 'Submit Request',
+                    
+                    // About
+                    'about.subtitle': 'Our Story',
+                    'about.title': 'About Us',
+                    'about.mission_title': 'Our Mission',
+                    'about.mission': 'We strive to provide the best cooling solutions focusing on quality, efficiency and innovation.',
+                    'about.values_title': 'Our Values',
+                    'about.story_title': 'Our Story',
+                    'about.story': 'We started our journey in 2009 with a small group of passionate technicians.',
+                    
+                    // Values
+                    'values.quality': 'Quality',
+                    'values.quality_desc': 'We use the best materials and latest technologies',
+                    'values.trust': 'Trust',
+                    'values.trust_desc': 'Relationship built on honesty and transparency',
+                    'values.innovation': 'Innovation',
+                    'values.innovation_desc': 'We keep up with the latest technological developments',
+                    'values.service': 'Customer Service',
+                    'values.service_desc': 'Customer comfort is our top priority',
+                    
+                    // Contact
+                    'contact.subtitle': 'Get in Touch',
+                    'contact.title': 'Contact Us',
+                    'contact.info_title': 'Contact Information',
+                    'contact.address_title': 'Address',
+                    'contact.address': 'Riyadh, Saudi Arabia',
+                    'contact.phone_title': 'Phone',
+                    'contact.email_title': 'Email',
+                    'contact.hours_title': 'Working Hours',
+                    'contact.hours': '24/7 Emergency Service',
+                    'contact.social_title': 'Follow Us',
+                    'contact.form_title': 'Send Message',
+                    'contact.subject': 'Subject',
+                    'contact.message': 'Message *',
+                    'contact.send': 'Send Message',
+                    'contact.location_title': 'Our Location',
+                    
+                    // Cart
+                    'cart.subtitle': 'Your Purchases',
+                    'cart.title': 'Shopping Cart',
+                    'cart.empty': 'Cart is empty',
+                    'cart.total': 'Total',
+                    'cart.checkout': 'Checkout',
+                    'cart.remove': 'Remove',
+                    
+                    // Dashboard
+                    'admin.dashboard': 'Dashboard',
+                    'admin.overview': 'Overview',
+                    'admin.products': 'Products',
+                    'admin.orders': 'Orders',
+                    'admin.maintenance': 'Maintenance',
+                    'admin.customers': 'Customers',
+                    'admin.back_home': 'Back to Home',
+                    'admin.welcome': 'Welcome to Dashboard',
+                    'admin.total_sales': 'Total Sales',
+                    'admin.total_orders': 'Total Orders',
+                    'admin.maintenance_requests': 'Maintenance Requests',
+                    'admin.customers': 'Customers',
+                    'admin.this_month': 'This Month',
+                    'admin.pending': 'Pending',
+                    'admin.active': 'Active',
+                    
+                    // Footer
+                    'footer.desc': 'The leading company in cooling and air conditioning solutions',
+                    'footer.links_title': 'Quick Links',
+                    'footer.services_title': 'Our Services',
+                    'footer.contact_title': 'Contact Us',
+                    'footer.copyright': '© 2024 AC Expert. All rights reserved.'
+                }
+            }
+        };
+
+        // ========== تهيئة التطبيق ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // إخفاء شاشة التحميل
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+
+            // تحميل المنتجات
+            loadProducts();
+            
+            // تحميل السلة
+            updateCart();
+            
+            // إعداد التواريخ
+            setupDates();
+            
+            // إعداد شريط التنقل
+            setupNavbar();
+            
+            // تطبيق اللغة الحالية
+            applyLanguage(appData.currentLang);
+            
+            // إعداد الفيديو
+            setupVideo();
+        });
+
+        // ========== وظائف اللغة ==========
+        function changeLanguage(lang) {
+            appData.currentLang = lang;
+            localStorage.setItem('language', lang);
+            
+            // تحديث أزرار اللغة
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(lang === 'ar' ? 'العربية' : 'English')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // تغيير اتجاه الصفحة
+            if (lang === 'ar') {
+                document.body.classList.remove('ltr');
+                document.body.classList.add('rtl');
+                document.body.dir = 'rtl';
+            } else {
+                document.body.classList.remove('rtl');
+                document.body.classList.add('ltr');
+                document.body.dir = 'ltr';
+            }
+            
+            // تطبيق الترجمة
+            applyLanguage(lang);
+        }
+
+        function applyLanguage(lang) {
+            // تحديث النصوص
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (appData.translations[lang][key]) {
+                    element.textContent = appData.translations[lang][key];
+                }
+            });
+            
+            // تحديث العناصر مع class ar/en
+            document.querySelectorAll('.ar, .en').forEach(element => {
+                if (element.classList.contains(lang)) {
+                    element.style.display = 'inline';
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+            
+            // تحديث عناصر select
+            document.querySelectorAll('option[data-i18n]').forEach(option => {
+                const key = option.getAttribute('data-i18n');
+                if (appData.translations[lang][key]) {
+                    option.textContent = appData.translations[lang][key];
+                }
+            });
+            
+            // إعادة تحميل المنتجات
+            loadProducts();
+        }
+
+        // ========== وظائف التنقل ==========
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // تحديث القائمة النشطة
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // تحديث العنوان في المتصفح
+            const pageTitles = {
+                'home': appData.currentLang === 'ar' ? 'الرئيسية' : 'Home',
+                'products': appData.currentLang === 'ar' ? 'المنتجات' : 'Products',
+                'maintenance': appData.currentLang === 'ar' ? 'الصيانة' : 'Maintenance',
+                'about': appData.currentLang === 'ar' ? 'من نحن' : 'About Us',
+                'contact': appData.currentLang === 'ar' ? 'اتصل بنا' : 'Contact',
+                'cart': appData.currentLang === 'ar' ? 'سلة التسوق' : 'Shopping Cart',
+                'admin': appData.currentLang === 'ar' ? 'لوحة التحكم' : 'Dashboard'
+            };
+            
+            document.title = 'تكييف أكسبرت | ' + pageTitles[pageId];
+            
+            // التمرير للأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setupNavbar() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // ========== وظائف المنتجات ==========
+        function loadProducts() {
+            const container = document.getElementById('productsContainer');
+            if (!container) return;
+            
+            container.innerHTML = appData.products.map(product => {
+                const finalPrice = product.price * (1 - product.discount / 100);
+                const name = appData.currentLang === 'ar' ? product.name_ar : product.name_en;
+                const description = appData.currentLang === 'ar' ? product.description_ar : product.description_en;
+                
+                return `
+                    <div class="product-card" data-category="${product.category}">
+                        ${product.discount > 0 ? 
+                            `<div class="product-badge">${appData.translations[appData.currentLang]['product.discount']} ${product.discount}%</div>` 
+                            : ''}
+                        <img src="${product.image}" alt="${name}" class="product-img">
+                        <div class="product-content">
+                            <h3>${name}</h3>
+                            <p>${description}</p>
+                            <div class="product-price">
+                                <span class="current-price">${finalPrice.toFixed(0)} ر.س</span>
+                                ${product.discount > 0 ? 
+                                    `<span class="old-price">${product.price} ر.س</span>` 
+                                    : ''}
+                            </div>
+                            <div class="product-rating">
+                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                                <span style="color: #666; margin-right: 0.5rem;">(${product.rating})</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})" style="width: 100%; margin-top: 1rem;">
+                                <i class="fas fa-shopping-cart"></i>
+                                ${appData.translations[appData.currentLang]['product.add_to_cart']}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const products = document.querySelectorAll('.product-card');
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // ========== وظائف السلة ==========
+        function addToCart(productId) {
+            const product = appData.products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = appData.cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                appData.cart.push({
+                    id: product.id,
+                    name: appData.currentLang === 'ar' ? product.name_ar : product.name_en,
+                    price: product.price * (1 - product.discount / 100),
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+            
+            saveCart();
+            updateCart();
+            
+            // رسالة تأكيد
+            alert(`${appData.currentLang === 'ar' ? 'تمت الإضافة إلى السلة' : 'Added to cart'}: ${product.name_ar}`);
+        }
+
+        function updateCart() {
+            // تحديث العداد
+            const totalItems = appData.cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            // تحديث محتوى السلة إذا كانت الصفحة مفتوحة
+            const cartContainer = document.getElementById('cartContainer');
+            if (cartContainer) {
+                if (appData.cart.length === 0) {
+                    cartContainer.innerHTML = `
+                        <div style="text-align: center; padding: 4rem;">
+                            <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;"></i>
+                            <h3 style="color: #666;">${appData.translations[appData.currentLang]['cart.empty']}</h3>
+                            <button class="btn btn-primary" onclick="showPage('products')" style="margin-top: 2rem;">
+                                ${appData.translations[appData.currentLang]['hero.shop_now']}
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    let html = '';
+                    let total = 0;
+                    
+                    appData.cart.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        
+                        html += `
+                            <div style="display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem; background: white; border-radius: var(--radius-md); margin-bottom: 1rem; box-shadow: var(--shadow-sm);">
+                                <img src="${item.image}" alt="${item.name}" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-sm);">
+                                <div style="flex: 1;">
+                                    <h4 style="margin-bottom: 0.5rem;">${item.name}</h4>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <span style="font-weight: bold; color: var(--primary); font-size: 1.2rem;">${item.price.toFixed(0)} ر.س</span>
+                                            <span style="margin: 0 1rem;">× ${item.quantity}</span>
+                                        </div>
+                                        <button class="btn" onclick="removeFromCart(${item.id})" style="color: var(--danger); padding: 0.5rem;">
+                                            <i class="fas fa-trash"></i>
+                                            ${appData.translations[appData.currentLang]['cart.remove']}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                        <div style="background: white; padding: 2rem; border-radius: var(--radius-md); margin-top: 2rem; box-shadow: var(--shadow-sm);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <h3>${appData.translations[appData.currentLang]['cart.total']}</h3>
+                                <h3 style="color: var(--primary);">${total.toFixed(0)} ر.س</h3>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="checkout()">
+                                <i class="fas fa-credit-card"></i>
+                                ${appData.translations[appData.currentLang]['cart.checkout']}
+                            </button>
+                        </div>
+                    `;
+                    
+                    cartContainer.innerHTML = html;
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            appData.cart = appData.cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(appData.cart));
+        }
+
+        function checkout() {
+            if (appData.cart.length === 0) return;
+            
+            const total = appData.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = appData.currentLang === 'ar' 
+                ? `سيتم إتمام عملية الشراء بقيمة ${total.toFixed(0)} ريال. هل تريد المتابعة؟`
+                : `Proceed with checkout for ${total.toFixed(0)} SAR?`;
+            
+            if (confirm(message)) {
+                alert(appData.currentLang === 'ar' 
+                    ? 'سيتم تحويلك إلى صفحة الدفع قريباً'
+                    : 'You will be redirected to payment page');
+                // هنا يمكن إضافة ربط مع بوابة الدفع
+            }
+        }
+
+        // ========== وظائف الصيانة ==========
+        function setupDates() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateStr = tomorrow.toISOString().split('T')[0];
+            
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                input.min = dateStr;
+                input.value = dateStr;
+            });
+        }
+
+        // ========== وظائف الفيديو ==========
+        function setupVideo() {
+            const video = document.getElementById('hero-video');
+            if (video) {
+                video.play().catch(e => {
+                    console.log('Video autoplay failed:', e);
+                });
+            }
+        }
+
+        // ========== وظائف لوحة التحكم ==========
+        function showAdminSection(sectionId) {
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('admin' + sectionId.charAt(0).toUpperCase() + sectionId.slice(1)).classList.add('active');
+        }
+
+        // ========== إرسال النماذج ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const message = appData.currentLang === 'ar'
+                        ? 'شكراً لك! تم استلام طلبك وسنتواصل معك قريباً.'
+                        : 'Thank you! Your request has been received and we will contact you soon.';
+                    
+                    alert(message);
+                    this.reset();
+                    setupDates(); // إعادة تعيين التواريخ
+                    
+                    // العودة للصفحة الرئيسية بعد إرسال طلب الصيانة
+                    if (form.id === 'maintenanceForm') {
+                        setTimeout(() => showPage('home'), 1000);
+                    }
+                });
+            });
+        });
+
+        // ========== وظائف إضافية ==========
+        window.addEventListener('beforeunload', function() {
+            saveCart();
+        });
+
+        // ========== الصفحة الرئيسية تلقائياً ==========
+        showPage('home');
+    </script>
+</body>
+</html>

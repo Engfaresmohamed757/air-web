@@ -1,0 +1,5 @@
+:root {
+    --primary: #YOUR_COLOR;    /* اللون الرئيسي */
+    --secondary: #YOUR_COLOR;  /* اللون الثانوي */
+    --accent: #YOUR_COLOR;     /* لون التمييز */
+} 
